@@ -1591,12 +1591,321 @@
       }
     }
 
+    /* Print-only executive report blocks (hidden on screen) */
+    .print-only-header,
+    .print-only-params,
+    .print-only-footer {
+      display: none;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 13mm 14mm 14mm 14mm;
+    }
+
     @media print {
-      body, .app-shell { background: #FFFFFF; }
-      #formSection, #diagnosingSection, .tool-bar, .lead-capture-card, .footer, .modal-mask, .toast, .quick-contact-btn { display: none !important; }
-      #resultSection { display: block !important; }
-      .result-layout { display: block; }
-      .report-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body, .app-shell {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+        font-size: 12px !important;
+        color: #111827 !important;
+      }
+
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+
+      .content {
+        margin-top: 0 !important;
+      }
+
+      /* Hide web-only interactive UI */
+      .hero,
+      #formSection,
+      #diagnosingSection,
+      .tool-bar,
+      .lead-capture-card,
+      .footer,
+      .modal-mask,
+      .toast,
+      .quick-contact-btn,
+      .action-grid,
+      #callPhoneBtn,
+      #advCtaSub {
+        display: none !important;
+      }
+
+      #resultSection {
+        display: block !important;
+      }
+
+      .result-layout {
+        display: block !important;
+      }
+
+      .result-right {
+        position: static !important;
+        margin-top: 12px !important;
+      }
+
+      /* Formal Consulting Report Cover Header */
+      .print-only-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+        border-bottom: 2.5px solid #0B1F3A;
+      }
+
+      .print-brand-main {
+        font-size: 18px;
+        font-weight: 900;
+        color: #0B1F3A;
+        letter-spacing: 0.4px;
+      }
+
+      .print-brand-sub {
+        font-size: 11px;
+        color: #B45309;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+
+      .print-meta-right {
+        text-align: right;
+        font-size: 10.5px;
+        color: #4B5563;
+        line-height: 1.55;
+      }
+
+      .print-meta-right strong {
+        color: #0B1F3A;
+      }
+
+      /* Executive Risk Summary Banner */
+      .report-banner {
+        border-radius: 12px !important;
+        padding: 14px 16px !important;
+        margin-bottom: 11px !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .report-meta {
+        display: none !important;
+      }
+
+      .gauge-wrap {
+        width: 88px !important;
+        height: 88px !important;
+      }
+
+      .gauge-wrap svg {
+        width: 88px !important;
+        height: 88px !important;
+      }
+
+      .gauge-score {
+        font-size: 24px !important;
+      }
+
+      .risk-headline {
+        font-size: 16px !important;
+      }
+
+      .impact-grid {
+        margin-top: 10px !important;
+        gap: 10px !important;
+      }
+
+      .impact-box {
+        padding: 10px 12px !important;
+      }
+
+      .impact-num {
+        font-size: 17px !important;
+      }
+
+      /* Enterprise Baseline Parameters Grid */
+      .print-only-params {
+        display: block !important;
+        border: 1px solid #D1D5DB;
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 11px;
+        background: #F8FAFC !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .print-params-title {
+        font-size: 12px;
+        font-weight: 800;
+        color: #0B1F3A;
+        margin-bottom: 7px;
+      }
+
+      .print-params-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px 10px;
+        font-size: 10.5px;
+      }
+
+      .print-param-cell {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 6px;
+        padding: 5px 8px;
+      }
+
+      .print-param-cell span {
+        display: block;
+        color: #6B7280;
+        font-size: 9.5px;
+      }
+
+      .print-param-cell strong {
+        display: block;
+        color: #0B1F3A;
+        font-size: 11px;
+        margin-top: 1px;
+      }
+
+      /* Crisp flat cards for print */
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #D1D5DB !important;
+        border-radius: 10px !important;
+        padding: 12px 14px !important;
+        margin-bottom: 11px !important;
+      }
+
+      .section-head {
+        margin-bottom: 9px !important;
+      }
+
+      .section-title {
+        font-size: 13.5px !important;
+      }
+
+      .step-badge {
+        width: 20px !important;
+        height: 20px !important;
+        font-size: 11px !important;
+      }
+
+      .breakdown-list {
+        gap: 5px !important;
+      }
+
+      .bd-item {
+        padding: 7px 10px !important;
+        font-size: 11.5px !important;
+        border: 1px solid #EDF0F4;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .bd-item strong {
+        font-size: 12px !important;
+      }
+
+      .check-item {
+        padding: 9px 11px !important;
+        margin-bottom: 7px !important;
+        border-radius: 8px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .check-title {
+        font-size: 12px !important;
+      }
+
+      .check-desc {
+        font-size: 11px !important;
+        line-height: 1.5 !important;
+      }
+
+      /* Sleek Horizontal Executive Business Card for Advisor in PDF */
+      .advisor-card {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 16px !important;
+        padding: 12px 16px !important;
+        border: 1.5px solid #D97706 !important;
+        border-radius: 10px !important;
+        background: #FFFDF7 !important;
+        box-shadow: none !important;
+        margin-bottom: 10px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .advisor-card-left-wrap {
+        flex: 1;
+      }
+
+      .advisor-head {
+        margin-bottom: 8px !important;
+      }
+
+      .badge-row {
+        margin-bottom: 6px !important;
+      }
+
+      .qr-box {
+        border: 1px solid #FDE68A !important;
+        background: #FFFFFF !important;
+        padding: 8px 12px !important;
+        border-radius: 8px !important;
+        flex-shrink: 0;
+        min-width: 148px;
+      }
+
+      .qr-box img {
+        width: 96px !important;
+        height: 96px !important;
+        margin: 4px auto !important;
+      }
+
+      .wx-id-display {
+        font-size: 13.5px !important;
+        margin: 2px 0 0 !important;
+      }
+
+      .qr-hint {
+        font-size: 10px !important;
+        margin-bottom: 2px !important;
+      }
+
+      #advCtaTitle {
+        font-size: 11.5px !important;
+        margin-bottom: 2px !important;
+      }
+
+      .print-only-footer {
+        display: block !important;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid #E5E7EB;
+        font-size: 9.5px;
+        color: #6B7280;
+        line-height: 1.5;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -1916,6 +2225,19 @@
 
         <!-- Result Section -->
         <div id="resultSection">
+          <!-- Print-only Executive Consulting Report Header -->
+          <div class="print-only-header">
+            <div>
+              <div class="print-brand-main" id="printBrandMain">珠三角电商财税合规中心</div>
+              <div class="print-brand-sub">2026 电商企业涉税风险深度体检报告（专享保密版）</div>
+            </div>
+            <div class="print-meta-right">
+              <div>报告编号：<strong id="printReportId">--</strong></div>
+              <div>评估日期：<strong id="printDate">--</strong></div>
+              <div>适用依据：<strong>国务院令第 810 号 · 税务总局 2025 年 15 号公告</strong></div>
+            </div>
+          </div>
+
           <div class="result-layout">
             <div class="result-main">
               <div class="report-banner">
@@ -1955,6 +2277,12 @@
                     <div class="impact-note">自查规范+证据链+合法主体架构</div>
                   </div>
                 </div>
+              </div>
+
+              <!-- Print-only Enterprise Baseline Parameters Summary -->
+              <div class="print-only-params">
+                <div class="print-params-title">■ 参评企业经营基线参数总览</div>
+                <div class="print-params-grid" id="printParamsGrid"></div>
               </div>
 
               <!-- Breakdown -->
@@ -2003,14 +2331,16 @@
             <!-- Right Column on Desktop / Stacked Below on Mobile -->
             <div class="result-right">
               <section class="advisor-card">
-                <div class="advisor-head">
-                  <div class="advisor-avatar" id="advAvatar">税</div>
-                  <div>
-                    <h3 class="advisor-name" id="advName">电商财税合规顾问</h3>
-                    <p class="advisor-title" id="advTitle">专注广州 / 深圳 / 佛山 / 东莞中小电商合规降税</p>
+                <div class="advisor-card-left-wrap">
+                  <div class="advisor-head">
+                    <div class="advisor-avatar" id="advAvatar">税</div>
+                    <div>
+                      <h3 class="advisor-name" id="advName">电商财税合规顾问</h3>
+                      <p class="advisor-title" id="advTitle">专注广州 / 深圳 / 佛山 / 东莞中小电商合规降税</p>
+                    </div>
                   </div>
+                  <div class="badge-row" id="advBadges"></div>
                 </div>
-                <div class="badge-row" id="advBadges"></div>
 
                 <div class="qr-box">
                   <div style="font-size:14.5px;font-weight:800;color:#B45309;margin-bottom:4px;" id="advCtaTitle">
@@ -2028,6 +2358,10 @@
                   <a id="callPhoneBtn" href="tel:13902212292" style="margin-top:8px;" class="btn-outline">📞 直接致电顾问：13902212292</a>
                 </div>
               </section>
+
+              <div class="print-only-footer" id="printFooterDisclaimer">
+                免责声明：本报告依据国务院令第 810 号《互联网平台企业涉税信息报送规定》及现行增值税、企业所得税政策框架测算生成，仅作企业内部财税风险初步自查参考，不构成正式税务鉴证或法律意见。在线复测地址：https://tax.okeeper.com ｜ 顾问微信/电话：13902212292
+              </div>
 
               <!-- Lead Capture Form (Instant QQ Email Notification via FormSubmit AJAX) -->
               <section class="card lead-capture-card">
@@ -2464,7 +2798,31 @@
 
         document.getElementById("resReportId").textContent = res.reportId;
         document.getElementById("formReportId").textContent = res.reportId;
-        document.getElementById("resTime").textContent = new Date().toLocaleDateString("zh-CN");
+        var todayStr = new Date().toLocaleDateString("zh-CN");
+        document.getElementById("resTime").textContent = todayStr;
+        document.getElementById("printBrandMain").textContent = activeConfig.brandName || "珠三角电商财税合规中心";
+        document.getElementById("printReportId").textContent = res.reportId;
+        document.getElementById("printDate").textContent = todayStr;
+
+        var curPayload = gatherPayload();
+        var splitMap = { single: "单主体经营", medium: "2~5个主体分流", heavy: "6个以上矩阵" };
+        var paramCells = [
+          ["所在城市", res.city],
+          ["主营类目", res.categoryLabel],
+          ["纳税人身份", res.taxpayerLabel],
+          ["追溯测算年限", "近 " + res.years + " 年"],
+          ["全平台年GMV", fmtWan(curPayload.annualGmv)],
+          ["已申报年收入", fmtWan(curPayload.declaredRevenue)],
+          ["私户年收货款", fmtWan(curPayload.privateIncome)],
+          ["无票/退货/刷单", "无票" + curPayload.noInvoiceCostRate + "% / 退" + curPayload.returnRate + "% / 刷" + curPayload.brushRate + "%"],
+          ["经营平台", res.platforms.join("、")],
+          ["多主体拆分", splitMap[curPayload.splitMode] || "单主体经营"],
+          ["平台预估报送额", fmtWan(res.platformReportedSales)],
+          ["未申报流水差额", fmtWan(res.platformGap)]
+        ];
+        document.getElementById("printParamsGrid").innerHTML = paramCells.map(function (kv) {
+          return '<div class="print-param-cell"><span>' + kv[0] + '</span><strong>' + kv[1] + '</strong></div>';
+        }).join("");
         document.getElementById("resScore").textContent = res.score;
         document.getElementById("resLevelText").textContent = res.levelText;
         document.getElementById("resProfile").textContent =
@@ -2669,7 +3027,14 @@
       });
 
       document.getElementById("printBtn").addEventListener("click", function () {
+        var origTitle = document.title;
+        if (latestResult) {
+          document.title = "电商税务风险体检报告_" + latestResult.city + "_" + latestResult.reportId;
+        }
         window.print();
+        setTimeout(function () {
+          document.title = origTitle;
+        }, 800);
       });
 
       function doCopyWechat() {
@@ -2774,7 +3139,7 @@
 
         var w3Key = (activeConfig.web3formsKey || "").trim();
         var emailTarget = (activeConfig.notifyEmail || "610998697@qq.com").trim();
-        var subjectLine = "【新电商财税线索】" + name + "（" + contact + "）｜" + cityVal + " " + impactStr;
+        var subjectLine = "诶哟！来单了｜" + name + "（" + contact + "）" + cityVal + " " + impactStr;
 
         // Use clean ASCII keys so multipart/form-data headers NEVER garble in QQ Mail or Web3Forms table headers!
         var leadFields = {
@@ -2802,7 +3167,7 @@
           var fd = new FormData();
           fd.append("access_key", w3Key);
           fd.append("subject", subjectLine);
-          fd.append("from_name", activeConfig.brandName || "珠三角电商财税合规中心");
+          fd.append("from_name", "诶哟！来单了");
           Object.keys(leadFields).forEach(function (k) {
             fd.append(k, leadFields[k]);
           });
