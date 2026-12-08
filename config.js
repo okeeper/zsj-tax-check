@@ -22,7 +22,11 @@ window.TAX_TOOL_CONFIG = {
   // 微信二维码图片路径
   qrCodeImage: "./wechat-qr.jpg",
 
-  // 实时接收老板留资的邮箱（老板提交后 3~5 秒自动发表格邮件到此邮箱，QQ邮箱绑微信可秒弹提醒）
+  // 【最推荐】Web3Forms Access Key（走 AWS SES 发信，QQ邮箱送达率极高，免费250条/月）
+  // 获取方式：打开 https://web3forms.com/#start 输入 610998697@qq.com 即可免费领到一串 Key 填在这里
+  web3formsKey: "",
+
+  // 备用：FormSubmit 接收邮箱（未填 web3formsKey 时自动降级使用；注意检查 QQ 邮箱网页版“自助查询->收信查询”）
   notifyEmail: "610998697@qq.com",
 
   // 顾问核心亮点标签（最多 3 个短标签）

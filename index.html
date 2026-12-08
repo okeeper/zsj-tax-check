@@ -1563,33 +1563,35 @@
 
               <div class="field">
                 <div class="field-label">
-                  <span>全平台账面年 GMV（含退货/刷单）</span>
+                  <span>全平台账面年 GMV（含退货/刷单，最高 2 亿）</span>
                   <span class="field-value-badge" id="gmvBadge">800 万</span>
                 </div>
                 <div class="num-row">
                   <div class="num-input-wrap">
-                    <input type="number" id="annualGmv" value="800" min="10" max="50000" step="10" />
+                    <input type="number" id="annualGmv" value="800" min="10" max="20000" step="10" />
                     <span class="num-unit">万元</span>
                   </div>
                   <div class="quick-pills">
                     <button type="button" class="q-pill" data-gmv="300">300万</button>
-                    <button type="button" class="q-pill" data-gmv="600">600万</button>
-                    <button type="button" class="q-pill" data-gmv="1200">1200万</button>
+                    <button type="button" class="q-pill" data-gmv="1000">1000万</button>
                     <button type="button" class="q-pill" data-gmv="3000">3000万</button>
+                    <button type="button" class="q-pill" data-gmv="8000">8000万</button>
+                    <button type="button" class="q-pill" data-gmv="20000">2亿</button>
                   </div>
                 </div>
-                <input type="range" id="annualGmvRange" min="50" max="5000" step="50" value="800" />
+                <input type="range" id="annualGmvRange" min="50" max="20000" step="50" value="800" />
+                <div class="range-scale"><span>50万</span><span>5000万</span><span>1亿</span><span>1.5亿</span><span>2亿</span></div>
               </div>
 
               <div class="field">
                 <div class="field-label">
-                  <span>近 12 个月实际向税务局申报收入</span>
+                  <span>近 12 个月实际向税务局申报收入（最高 2 亿）</span>
                   <span class="field-value-badge" id="declaredBadge">240 万</span>
                 </div>
                 <div class="field-sub">即贵司账面实际开票 + 申报纳税的年收入总额</div>
                 <div class="num-row">
                   <div class="num-input-wrap">
-                    <input type="number" id="declaredRevenue" value="240" min="0" max="50000" step="10" />
+                    <input type="number" id="declaredRevenue" value="240" min="0" max="20000" step="10" />
                     <span class="num-unit">万元</span>
                   </div>
                   <div class="quick-pills">
@@ -1599,7 +1601,8 @@
                     <button type="button" class="q-pill" data-decl-ratio="0.9">基本全报</button>
                   </div>
                 </div>
-                <input type="range" id="declaredRange" min="0" max="5000" step="10" value="240" />
+                <input type="range" id="declaredRange" min="0" max="20000" step="50" value="240" />
+                <div class="range-scale"><span>0</span><span>5000万</span><span>1亿</span><span>1.5亿</span><span>2亿</span></div>
               </div>
 
               <div class="slider-grid">
@@ -1633,22 +1636,23 @@
 
               <div class="field">
                 <div class="field-label">
-                  <span>个人微信 / 支付宝 / 私卡收货款（年金额）</span>
+                  <span>个人微信 / 支付宝 / 私卡收货款（年金额，最高 2 亿）</span>
                   <span class="field-value-badge" id="privateBadge">100 万</span>
                 </div>
                 <div class="num-row">
                   <div class="num-input-wrap">
-                    <input type="number" id="privateIncome" value="100" min="0" max="10000" step="10" />
+                    <input type="number" id="privateIncome" value="100" min="0" max="20000" step="10" />
                     <span class="num-unit">万元</span>
                   </div>
                   <div class="quick-pills">
                     <button type="button" class="q-pill" data-priv="0">0（全走公户）</button>
-                    <button type="button" class="q-pill" data-priv="50">50万</button>
-                    <button type="button" class="q-pill" data-priv="150">150万</button>
-                    <button type="button" class="q-pill" data-priv="400">400万</button>
+                    <button type="button" class="q-pill" data-priv="100">100万</button>
+                    <button type="button" class="q-pill" data-priv="500">500万</button>
+                    <button type="button" class="q-pill" data-priv="2000">2000万</button>
                   </div>
                 </div>
-                <input type="range" id="privateRange" min="0" max="1000" step="10" value="100" />
+                <input type="range" id="privateRange" min="0" max="5000" step="10" value="100" />
+                <div class="range-scale"><span>0</span><span>1000万</span><span>2500万</span><span>5000万（可直接手输至2亿）</span></div>
               </div>
 
               <div class="field">
@@ -1949,7 +1953,10 @@
       <label style="font-size:12px;font-weight:700;">顾问手机号（可选，留空隐藏拨打按钮）</label>
       <input type="text" id="cfgPhone" class="form-input" placeholder="例如：13902212292" />
 
-      <label style="font-size:12px;font-weight:700;">接收老板留资的邮箱（推荐QQ邮箱，绑微信秒收提醒）</label>
+      <label style="font-size:12px;font-weight:700;">Web3Forms Access Key（推荐，QQ邮箱高送达率，去 web3forms.com 免费领）</label>
+      <input type="text" id="cfgWeb3Key" class="form-input" placeholder="例如：xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+
+      <label style="font-size:12px;font-weight:700;">备用接收邮箱（FormSubmit，未填上方 Key 时使用）</label>
       <input type="email" id="cfgEmail" class="form-input" placeholder="例如：610998697@qq.com" />
 
       <label style="font-size:12px;font-weight:700;">更换微信二维码图片（可选）</label>
@@ -1980,7 +1987,7 @@
     (function () {
       "use strict";
 
-      var STORAGE_CFG_KEY = "zsj_tax_tool_cfg_v3";
+      var STORAGE_CFG_KEY = "zsj_tax_tool_cfg_v4";
       var STORAGE_LEADS_KEY = "zsj_tax_tool_leads_v1";
 
       function loadConfig() {
@@ -2166,27 +2173,36 @@
       var privInput = document.getElementById("privateIncome");
       var privRange = document.getElementById("privateRange");
 
+      function fmtWan(v) {
+        var n = Number(v) || 0;
+        if (n >= 10000) {
+          var yi = Math.round((n / 10000) * 100) / 100;
+          return yi + " 亿（" + n + "万）";
+        }
+        return n + " 万";
+      }
+
       function syncGmv(val) {
-        var v = Math.max(10, Number(val) || 0);
+        var v = Math.min(20000, Math.max(10, Number(val) || 0));
         gmvInput.value = v;
-        gmvRange.value = Math.min(5000, v);
-        document.getElementById("gmvBadge").textContent = v + " 万";
+        gmvRange.value = v;
+        document.getElementById("gmvBadge").textContent = fmtWan(v);
         updateLivePreview();
       }
 
       function syncDeclared(val) {
-        var v = Math.max(0, Number(val) || 0);
+        var v = Math.min(20000, Math.max(0, Number(val) || 0));
         declInput.value = v;
-        declRange.value = Math.min(5000, v);
-        document.getElementById("declaredBadge").textContent = v + " 万";
+        declRange.value = v;
+        document.getElementById("declaredBadge").textContent = fmtWan(v);
         updateLivePreview();
       }
 
       function syncPrivate(val) {
-        var v = Math.max(0, Number(val) || 0);
+        var v = Math.min(20000, Math.max(0, Number(val) || 0));
         privInput.value = v;
-        privRange.value = Math.min(1000, v);
-        document.getElementById("privateBadge").textContent = v + " 万";
+        privRange.value = Math.min(5000, v);
+        document.getElementById("privateBadge").textContent = fmtWan(v);
         updateLivePreview();
       }
 
@@ -2515,8 +2531,11 @@
         submitBtn.textContent = "正在加密发送至顾问端…";
         successBox.style.display = "none";
 
+        var w3Key = (activeConfig.web3formsKey || "").trim();
         var emailTarget = (activeConfig.notifyEmail || "610998697@qq.com").trim();
-        var mailPayload = {
+        var subjectLine = "【新电商财税线索】" + name + "（" + contact + "）｜" + cityVal + " " + impactStr;
+
+        var leadFields = {
           "老板手机或微信": contact,
           "老板称呼": name,
           "核心诉求": note || "领取同品类合规整改降税方案",
@@ -2525,32 +2544,58 @@
           "主营类目": catVal,
           "经营平台": platVal,
           "纳税人身份": latestResult ? latestResult.taxpayerLabel : "",
-          "账面年GMV": payload.annualGmv + " 万",
-          "实际申报收入": payload.declaredRevenue + " 万",
-          "私户年收款": payload.privateIncome + " 万",
+          "账面年GMV": fmtWan(payload.annualGmv),
+          "实际申报收入": fmtWan(payload.declaredRevenue),
+          "私户年收款": fmtWan(payload.privateIncome),
           "无票采购比例": payload.noInvoiceCostRate + "%",
           "刷单与退货": "退货" + payload.returnRate + "% / 刷单" + payload.brushRate + "%",
           "综合风险分": scoreVal,
           "预估补税滞纳金敞口": impactStr,
-          "提交时间": record.time,
-          "_subject": "【新电商财税线索】" + name + "（" + contact + "）｜" + cityVal + " " + impactStr,
-          "_template": "table",
-          "_captcha": "false"
+          "提交时间": record.time
         };
 
-        var mailPromise = emailTarget
-          ? fetch("https://formsubmit.co/ajax/" + encodeURIComponent(emailTarget), {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-              },
-              body: JSON.stringify(mailPayload)
-            }).then(function (r) {
-              if (!r.ok) throw new Error("HTTP " + r.status);
-              return r.json();
-            })
-          : Promise.resolve({ success: "true" });
+        var mailPromise;
+        if (w3Key) {
+          mailPromise = fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(Object.assign({
+              access_key: w3Key,
+              subject: subjectLine,
+              from_name: activeConfig.brandName || "珠三角电商财税合规中心"
+            }, leadFields))
+          }).then(function (r) {
+            return r.json().then(function (data) {
+              if (!r.ok || !data.success) throw new Error(data.message || "Web3Forms failed");
+              return data;
+            });
+          });
+        } else if (emailTarget) {
+          mailPromise = fetch("https://formsubmit.co/ajax/" + encodeURIComponent(emailTarget), {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(Object.assign({
+              _subject: subjectLine,
+              _template: "table",
+              _captcha: "false"
+            }, leadFields))
+          }).then(function (r) {
+            return r.json().then(function (data) {
+              if (!r.ok || (data.success !== "true" && data.success !== true)) {
+                throw new Error(data.message || "FormSubmit needs activation");
+              }
+              return data;
+            });
+          });
+        } else {
+          mailPromise = Promise.resolve({ success: true });
+        }
 
         if (activeConfig.webhookUrl && activeConfig.webhookUrl.indexOf("http") === 0) {
           var textMsg = "【新电商税务自测线索】\n" +
@@ -2610,6 +2655,7 @@
         document.getElementById("cfgTitle").value = activeConfig.advisorTitle || "";
         document.getElementById("cfgWx").value = activeConfig.wechatId || "";
         document.getElementById("cfgPhone").value = activeConfig.phone || "";
+        document.getElementById("cfgWeb3Key").value = activeConfig.web3formsKey || "";
         document.getElementById("cfgEmail").value = activeConfig.notifyEmail || "";
         document.getElementById("cfgWebhook").value = activeConfig.webhookUrl || "";
         pendingQrDataUrl = activeConfig.qrCodeImage || "";
@@ -2643,6 +2689,7 @@
           advisorTitle: document.getElementById("cfgTitle").value.trim(),
           wechatId: document.getElementById("cfgWx").value.trim(),
           phone: document.getElementById("cfgPhone").value.trim(),
+          web3formsKey: document.getElementById("cfgWeb3Key").value.trim(),
           notifyEmail: document.getElementById("cfgEmail").value.trim(),
           qrCodeImage: pendingQrDataUrl,
           webhookUrl: document.getElementById("cfgWebhook").value.trim()
