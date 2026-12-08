@@ -1,0 +1,2702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=yes" />
+  <title>2026 电商税务风险与补税敞口自测计算器｜珠三角专版</title>
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --navy-mid: #14325B;
+      --gold: #D97706;
+      --gold-light: #FEF3C7;
+      --bg: #F3F5F9;
+      --card: #FFFFFF;
+      --text: #111827;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --warn: #D97706;
+      --warn-bg: #FFFBEB;
+      --safe: #059669;
+      --safe-bg: #ECFDF5;
+      --radius: 16px;
+      --shadow: 0 6px 24px rgba(11, 31, 58, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, a {
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      width: 100%;
+      min-height: 100vh;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.24), transparent 46%),
+                  linear-gradient(155deg, #09192F 0%, #122E54 62%, #193D6E 100%);
+      color: #FFFFFF;
+      padding: 20px 0 46px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hero-top-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #FDE68A;
+    }
+
+    .policy-tag {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(220, 38, 38, 0.28);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .quick-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(253, 230, 138, 0.5);
+      background: rgba(251, 191, 36, 0.14);
+      color: #FEF3C7;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .quick-contact-btn:hover {
+      background: rgba(251, 191, 36, 0.26);
+    }
+
+    .hero-grid {
+      display: block;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 23px;
+      line-height: 1.32;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .hero h1 span {
+      color: #FBBF24;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .policy-strip {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.9);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .policy-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #F59E0B;
+      margin-top: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+    }
+
+    /* Main Layout */
+    .content {
+      margin-top: -26px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .form-layout,
+    .result-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .desktop-sidebar {
+      display: none;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(15, 23, 42, 0.05);
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--navy);
+      color: #FBBF24;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1F2937;
+      margin-bottom: 8px;
+    }
+
+    .field-value-badge {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .field-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-top: -4px;
+      margin-bottom: 8px;
+    }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #F9FAFB;
+      color: #374151;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .chip:hover {
+      border-color: #9CA3AF;
+    }
+
+    .chip:active {
+      transform: scale(0.97);
+    }
+
+    .chip.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      box-shadow: 0 3px 10px rgba(11, 31, 58, 0.18);
+    }
+
+    .chip.gold.active {
+      background: #FFFBEB;
+      color: #B45309;
+      border-color: #F59E0B;
+      box-shadow: none;
+      font-weight: 700;
+    }
+
+    /* Segmented control */
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .seg-btn {
+      border: 1px solid var(--border);
+      background: #F9FAFB;
+      color: #374151;
+      border-radius: 11px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      border-color: #9CA3AF;
+    }
+
+    .seg-btn .seg-main {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .seg-btn .seg-sub {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .seg-btn.active {
+      background: #EFF6FF;
+      border-color: #1D4ED8;
+      color: #1E3A8A;
+    }
+
+    .seg-btn.active .seg-sub {
+      color: #2563EB;
+    }
+
+    /* Number input + slider */
+    .num-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .num-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 0 10px;
+      height: 40px;
+      width: 132px;
+      flex-shrink: 0;
+    }
+
+    .num-input-wrap:focus-within {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(11, 31, 58, 0.1);
+    }
+
+    .num-input-wrap input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      background: transparent;
+    }
+
+    .num-unit {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 4px;
+      flex-shrink: 0;
+    }
+
+    .quick-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-pill {
+      font-size: 12px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      border: 1px solid #E5E7EB;
+      background: #F9FAFB;
+      color: #4B5563;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .q-pill:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: #EFF6FF;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #E5E7EB;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 3px solid #FBBF24;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 31, 58, 0.3);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 3px solid #FBBF24;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 31, 58, 0.3);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #E5E7EB;
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #9CA3AF;
+      margin-top: 2px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      background: linear-gradient(135deg, #D97706 0%, #EA580C 100%);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.32);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-navy {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-mid);
+    }
+
+    .btn-outline {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px solid var(--navy);
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background: #F3F6FA;
+    }
+
+    .privacy-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Desktop live preview sidebar */
+    .live-preview-box {
+      background: linear-gradient(155deg, #0B1F3A 0%, #15345F 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(11, 31, 58, 0.15);
+    }
+
+    .live-score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 0 8px;
+    }
+
+    .live-score-num {
+      font-size: 32px;
+      font-weight: 900;
+      color: #FCA5A5;
+      line-height: 1;
+    }
+
+    .live-impact-line {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .sidebar-qr-card {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 36%);
+      border: 1.5px solid #F59E0B;
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(217, 119, 6, 0.1);
+    }
+
+    .sidebar-qr-card img {
+      width: 176px;
+      height: 176px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid #FDE68A;
+      background: #FFFFFF;
+      padding: 6px;
+      display: block;
+      margin: 10px auto;
+    }
+
+    /* Diagnosing Loading Overlay Section */
+    #diagnosingSection {
+      display: none;
+      max-width: 660px;
+      margin: 0 auto 20px;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .diag-card {
+      background: radial-gradient(circle at 85% 15%, rgba(239, 68, 68, 0.18), transparent 46%),
+                  radial-gradient(circle at 12% 88%, rgba(245, 158, 11, 0.16), transparent 45%),
+                  linear-gradient(160deg, #071426 0%, #0F2747 58%, #16355F 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 26px 20px 24px;
+      box-shadow: 0 18px 46px rgba(7, 20, 38, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diag-scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.85), rgba(239, 68, 68, 0.9), transparent);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.8);
+      animation: scanSweep 2.1s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scanSweep {
+      0% { top: 0%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    .diag-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .diag-radar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.12);
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .diag-radar::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(245, 158, 11, 0.35);
+      animation: radarPulse 1.4s ease-out infinite;
+    }
+
+    .diag-radar-spin {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      border-top-color: #FBBF24;
+      border-right-color: #EF4444;
+      animation: diagSpin 0.85s linear infinite;
+    }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+
+    @keyframes diagSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .diag-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .diag-sub {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .diag-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .diag-stage-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FDE68A;
+    }
+
+    .diag-percent {
+      font-size: 26px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+      line-height: 1;
+    }
+
+    .diag-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .diag-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F59E0B 0%, #EA580C 55%, #EF4444 100%);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.55);
+      position: relative;
+      transition: width 0.14s linear;
+    }
+
+    .diag-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+      animation: barShimmer 1.1s linear infinite;
+    }
+
+    @keyframes barShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .diag-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 13px 12px;
+      margin-bottom: 14px;
+    }
+
+    .diag-step-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.45);
+      transition: all 0.22s ease;
+    }
+
+    .diag-step-row.active {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .diag-step-row.done {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .diag-step-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .diag-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .diag-step-row.active .diag-icon {
+      background: rgba(251, 191, 36, 0.25);
+      color: #FBBF24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.18);
+    }
+
+    .diag-step-row.done .diag-icon {
+      background: rgba(16, 185, 129, 0.25);
+      color: #6EE7B7;
+    }
+
+    .diag-step-row.flagged .diag-icon {
+      background: rgba(239, 68, 68, 0.28);
+      color: #FCA5A5;
+    }
+
+    .diag-step-status {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .diag-step-row.active .diag-step-status {
+      background: rgba(245, 158, 11, 0.25);
+      color: #FDE68A;
+    }
+
+    .diag-step-row.done .diag-step-status {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6EE7B7;
+    }
+
+    .diag-step-row.flagged .diag-step-status {
+      background: rgba(239, 68, 68, 0.26);
+      color: #FCA5A5;
+      font-weight: 700;
+    }
+
+    .diag-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .diag-alert-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #FCA5A5;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+
+    /* Result Section */
+    #resultSection {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .report-banner {
+      background: linear-gradient(155deg, #0B1F3A 0%, #15345F 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(11, 31, 58, 0.18);
+    }
+
+    .report-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.74);
+      margin-bottom: 12px;
+    }
+
+    .gauge-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gauge-wrap {
+      width: 108px;
+      height: 108px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .gauge-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gauge-score {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .gauge-unit {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .risk-badge.high { background: #FEE2E2; color: #B91C1C; }
+    .risk-badge.medium { background: #FEF3C7; color: #B45309; }
+    .risk-badge.low { background: #D1FAE5; color: #047857; }
+
+    .risk-headline {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+
+    .risk-profile {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.8);
+      margin: 0;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .impact-box {
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .impact-box.danger {
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .impact-box.save {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .impact-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 4px;
+    }
+
+    .impact-num {
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .impact-box.danger .impact-num { color: #FCA5A5; }
+    .impact-box.save .impact-num { color: #6EE7B7; }
+
+    .impact-note {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 4px;
+    }
+
+    /* Breakdown */
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bd-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #F9FAFB;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .bd-item strong {
+      color: var(--navy);
+      font-size: 13.5px;
+      flex-shrink: 0;
+    }
+
+    .bd-item.alert-row {
+      background: var(--danger-bg);
+      color: #991B1B;
+    }
+
+    .bd-item.alert-row strong {
+      color: #DC2626;
+    }
+
+    /* Check cards */
+    .check-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+      background: #FFFFFF;
+    }
+
+    .check-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-item.danger { border-left: 4px solid var(--danger); background: #FFFDFD; }
+    .check-item.warn { border-left: 4px solid var(--warn); background: #FFFEFA; }
+    .check-item.safe { border-left: 4px solid var(--safe); background: #FAFFFD; }
+
+    .check-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .check-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .check-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .check-tag.danger { background: var(--danger-bg); color: var(--danger); }
+    .check-tag.warn { background: var(--warn-bg); color: #B45309; }
+    .check-tag.safe { background: var(--safe-bg); color: var(--safe); }
+
+    .check-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: #4B5563;
+    }
+
+    /* Advisor CTA Card */
+    .advisor-card {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 36%);
+      border: 1.5px solid #F59E0B;
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(217, 119, 6, 0.12);
+    }
+
+    .advisor-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .advisor-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0B1F3A 0%, #1D4ED8 100%);
+      color: #FBBF24;
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .advisor-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .advisor-title {
+      font-size: 12px;
+      color: #4B5563;
+      margin: 2px 0 0;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .trust-pill {
+      font-size: 11px;
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .qr-box {
+      background: #FFFFFF;
+      border: 1px dashed #D97706;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .qr-box img {
+      width: 176px;
+      height: 176px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid #F3F4F6;
+      padding: 4px;
+      background: #FFFFFF;
+      display: block;
+      margin: 8px auto 8px;
+    }
+
+    .qr-hint {
+      font-size: 12px;
+      color: #059669;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .wx-id-display {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: 0.5px;
+      margin: 4px 0;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-wx {
+      border: none;
+      border-radius: 11px;
+      padding: 11px 10px;
+      background: #07C160;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .btn-wx:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-copy-summary {
+      border: 1.5px solid #0B1F3A;
+      border-radius: 11px;
+      padding: 11px 10px;
+      background: #FFFFFF;
+      color: #0B1F3A;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy-summary:hover {
+      background: #F3F6FA;
+    }
+
+    /* Lead Form */
+    .form-input {
+      width: 100%;
+      height: 42px;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 10px;
+      background: #FFFFFF;
+    }
+
+    .form-input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(11, 31, 58, 0.08);
+    }
+
+    .form-textarea {
+      width: 100%;
+      min-height: 70px;
+      border: 1.5px solid #D1D5DB;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 10px;
+      background: #FFFFFF;
+      resize: vertical;
+    }
+
+    .form-textarea:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(11, 31, 58, 0.08);
+    }
+
+    .form-success-box {
+      display: none;
+      background: var(--safe-bg);
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .tool-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 20px 14px 16px;
+      text-align: center;
+      font-size: 11.5px;
+      color: #9CA3AF;
+    }
+
+    .admin-trigger {
+      display: inline-block;
+      margin-top: 8px;
+      color: #9CA3AF;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 11.5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(17, 24, 39, 0.94);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1100;
+      max-width: 92%;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modals */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 58, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-mask.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--navy);
+    }
+
+    .close-btn {
+      border: none;
+      background: #F3F4F6;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .lead-list-box {
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 10px;
+      max-height: 180px;
+      overflow-y: auto;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .lead-row {
+      padding: 6px 0;
+      border-bottom: 1px dashed #E5E7EB;
+    }
+
+    .lead-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Tablet layout (>= 640px) */
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 24px;
+      }
+      .hero {
+        padding: 28px 0 54px;
+      }
+      .hero h1 {
+        font-size: 28px;
+      }
+      .hero-sub {
+        font-size: 14.5px;
+      }
+      .card {
+        padding: 22px 22px;
+      }
+      .slider-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 22px;
+      }
+    }
+
+    /* Desktop PC 2-column SaaS layout (>= 960px) */
+    @media (min-width: 960px) {
+      .hero {
+        padding: 32px 0 60px;
+      }
+      .hero h1 {
+        font-size: 32px;
+      }
+      .content {
+        margin-top: -34px;
+      }
+      .form-layout {
+        grid-template-columns: minmax(0, 1.65fr) 340px;
+        gap: 20px;
+      }
+      .result-layout {
+        grid-template-columns: minmax(0, 1.55fr) 360px;
+        gap: 20px;
+      }
+      .desktop-sidebar {
+        display: block;
+        position: sticky;
+        top: 20px;
+      }
+      .result-right {
+        position: sticky;
+        top: 20px;
+      }
+      .impact-num {
+        font-size: 22px;
+      }
+      .risk-headline {
+        font-size: 20px;
+      }
+    }
+
+    @media print {
+      body, .app-shell { background: #FFFFFF; }
+      #formSection, #diagnosingSection, .tool-bar, .lead-capture-card, .footer, .modal-mask, .toast, .quick-contact-btn { display: none !important; }
+      #resultSection { display: block !important; }
+      .result-layout { display: block; }
+      .report-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-top-left">
+            <span class="brand-pill" id="heroBrand">珠三角电商财税合规中心</span>
+            <span class="policy-tag">国务院810号令专版</span>
+          </div>
+          <button type="button" class="quick-contact-btn" id="openQuickQrBtn">
+            💬 微信/电话：<span id="heroPhone">13902212292</span>
+          </button>
+        </div>
+        <h1>2026 电商税务风险与<span>补税敞口</span>自测计算器</h1>
+        <p class="hero-sub">支持电脑浏览器与手机微信端同步使用 · 30 秒测算平台报送涉税数据后，您店铺的真实补税与稽查风险等级</p>
+        <div class="policy-strip">
+          <span class="policy-dot"></span>
+          <span><strong>最新政策提醒：</strong>依据国务院第 810 号令《互联网平台企业涉税信息报送规定》及税务总局 2025 年第 15 号公告，淘宝、拼多多、抖音、小红书、微信视频号、快手、京东、1688 已按季向税务机关报送商家身份与收入信息，流水差额与无票采购正进入重点比对期。</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="container">
+        <!-- Form Section -->
+        <div id="formSection" class="form-layout">
+          <div class="form-main">
+            <!-- Step 1 -->
+            <section class="card">
+              <div class="section-head">
+                <h2 class="section-title"><span class="step-badge">1</span>企业经营画像</h2>
+                <span class="section-hint">点击快选 · 全程匿名</span>
+              </div>
+
+              <div class="field">
+                <div class="field-label">所在城市 / 产业带</div>
+                <div class="chip-group" id="cityGroup">
+                  <button type="button" class="chip active" data-val="广州">广州</button>
+                  <button type="button" class="chip" data-val="深圳">深圳</button>
+                  <button type="button" class="chip" data-val="佛山">佛山</button>
+                  <button type="button" class="chip" data-val="东莞">东莞</button>
+                  <button type="button" class="chip" data-val="中山">中山</button>
+                  <button type="button" class="chip" data-val="惠州/珠海/江门/肇庆">惠/珠/江/肇</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label">经营平台 <span style="font-size:11.5px;color:#6B7280;font-weight:400;">（可多选）</span></div>
+                <div class="chip-group" id="platformGroup">
+                  <button type="button" class="chip active" data-val="淘宝/天猫">淘宝/天猫</button>
+                  <button type="button" class="chip" data-val="拼多多">拼多多</button>
+                  <button type="button" class="chip active" data-val="抖音小店">抖音小店</button>
+                  <button type="button" class="chip" data-val="小红书">小红书</button>
+                  <button type="button" class="chip" data-val="微信视频号">微信视频号</button>
+                  <button type="button" class="chip" data-val="快手">快手</button>
+                  <button type="button" class="chip" data-val="京东">京东</button>
+                  <button type="button" class="chip" data-val="1688">1688</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label">主营类目</div>
+                <div class="chip-group" id="categoryGroup">
+                  <button type="button" class="chip gold active" data-val="apparel">女装 / 服饰鞋帽</button>
+                  <button type="button" class="chip gold" data-val="beauty">美妆护肤 / 个护</button>
+                  <button type="button" class="chip gold" data-val="electronics">3C数码 / 配件</button>
+                  <button type="button" class="chip gold" data-val="furniture">家居 / 家具家纺</button>
+                  <button type="button" class="chip gold" data-val="appliance">小家电 / 灯饰五金</button>
+                  <button type="button" class="chip gold" data-val="food">食品生鲜 / 保健品</button>
+                  <button type="button" class="chip gold" data-val="general">日用百货 / 箱包宠物</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label">当前主体纳税人身份</div>
+                <div class="seg-group" id="taxpayerGroup">
+                  <button type="button" class="seg-btn active" data-val="small">
+                    <span class="seg-main">小规模纳税人</span>
+                    <span class="seg-sub">1%优惠 / 500万红线</span>
+                  </button>
+                  <button type="button" class="seg-btn" data-val="general">
+                    <span class="seg-main">一般纳税人</span>
+                    <span class="seg-sub">13%销项 / 需专票抵扣</span>
+                  </button>
+                  <button type="button" class="seg-btn" data-val="individual">
+                    <span class="seg-main">个体工商户</span>
+                    <span class="seg-sub">1%优惠 / 经营所得</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Step 2 -->
+            <section class="card">
+              <div class="section-head">
+                <h2 class="section-title"><span class="step-badge">2</span>核心涉税流水与痛点</h2>
+                <span class="section-hint">按近 12 个月估算即可</span>
+              </div>
+
+              <div class="field">
+                <div class="field-label">
+                  <span>全平台账面年 GMV（含退货/刷单）</span>
+                  <span class="field-value-badge" id="gmvBadge">800 万</span>
+                </div>
+                <div class="num-row">
+                  <div class="num-input-wrap">
+                    <input type="number" id="annualGmv" value="800" min="10" max="50000" step="10" />
+                    <span class="num-unit">万元</span>
+                  </div>
+                  <div class="quick-pills">
+                    <button type="button" class="q-pill" data-gmv="300">300万</button>
+                    <button type="button" class="q-pill" data-gmv="600">600万</button>
+                    <button type="button" class="q-pill" data-gmv="1200">1200万</button>
+                    <button type="button" class="q-pill" data-gmv="3000">3000万</button>
+                  </div>
+                </div>
+                <input type="range" id="annualGmvRange" min="50" max="5000" step="50" value="800" />
+              </div>
+
+              <div class="field">
+                <div class="field-label">
+                  <span>近 12 个月实际向税务局申报收入</span>
+                  <span class="field-value-badge" id="declaredBadge">240 万</span>
+                </div>
+                <div class="field-sub">即贵司账面实际开票 + 申报纳税的年收入总额</div>
+                <div class="num-row">
+                  <div class="num-input-wrap">
+                    <input type="number" id="declaredRevenue" value="240" min="0" max="50000" step="10" />
+                    <span class="num-unit">万元</span>
+                  </div>
+                  <div class="quick-pills">
+                    <button type="button" class="q-pill" data-decl-ratio="0">几乎零申报</button>
+                    <button type="button" class="q-pill" data-decl-ratio="0.3">约30%</button>
+                    <button type="button" class="q-pill" data-decl-ratio="0.6">约60%</button>
+                    <button type="button" class="q-pill" data-decl-ratio="0.9">基本全报</button>
+                  </div>
+                </div>
+                <input type="range" id="declaredRange" min="0" max="5000" step="10" value="240" />
+              </div>
+
+              <div class="slider-grid">
+                <div class="field" style="margin-bottom:0;">
+                  <div class="field-label">
+                    <span>平台退货 / 仅退款比例</span>
+                    <span class="field-value-badge" id="returnBadge">38%</span>
+                  </div>
+                  <input type="range" id="returnRate" min="0" max="70" step="1" value="38" />
+                  <div class="range-scale"><span>0%</span><span>20%</span><span>40%</span><span>70%</span></div>
+                </div>
+
+                <div class="field" style="margin-bottom:0;">
+                  <div class="field-label">
+                    <span>刷单 / 补单占总流水比例</span>
+                    <span class="field-value-badge" id="brushBadge">12%</span>
+                  </div>
+                  <input type="range" id="brushRate" min="0" max="45" step="1" value="12" />
+                  <div class="range-scale"><span>0%</span><span>15%</span><span>30%</span><span>45%</span></div>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label">
+                  <span>上游采购拿不到正规发票比例（无票采购）</span>
+                  <span class="field-value-badge" id="noInvBadge">50%</span>
+                </div>
+                <input type="range" id="noInvoiceCostRate" min="0" max="95" step="5" value="50" />
+                <div class="range-scale"><span>0%（全有专票）</span><span>30%</span><span>60%</span><span>95%</span></div>
+              </div>
+
+              <div class="field">
+                <div class="field-label">
+                  <span>个人微信 / 支付宝 / 私卡收货款（年金额）</span>
+                  <span class="field-value-badge" id="privateBadge">100 万</span>
+                </div>
+                <div class="num-row">
+                  <div class="num-input-wrap">
+                    <input type="number" id="privateIncome" value="100" min="0" max="10000" step="10" />
+                    <span class="num-unit">万元</span>
+                  </div>
+                  <div class="quick-pills">
+                    <button type="button" class="q-pill" data-priv="0">0（全走公户）</button>
+                    <button type="button" class="q-pill" data-priv="50">50万</button>
+                    <button type="button" class="q-pill" data-priv="150">150万</button>
+                    <button type="button" class="q-pill" data-priv="400">400万</button>
+                  </div>
+                </div>
+                <input type="range" id="privateRange" min="0" max="1000" step="10" value="100" />
+              </div>
+
+              <div class="field">
+                <div class="field-label">店铺主体拆分情况</div>
+                <div class="seg-group" id="splitGroup">
+                  <button type="button" class="seg-btn active" data-val="single">
+                    <span class="seg-main">单主体经营</span>
+                    <span class="seg-sub">无挂名拆分</span>
+                  </button>
+                  <button type="button" class="seg-btn" data-val="medium">
+                    <span class="seg-main">2~5 个主体</span>
+                    <span class="seg-sub">亲友/员工挂名</span>
+                  </button>
+                  <button type="button" class="seg-btn" data-val="heavy">
+                    <span class="seg-main">6 个以上矩阵</span>
+                    <span class="seg-sub">多店分流流水</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-label">模拟核查追溯年限</div>
+                <div class="seg-group" id="yearsGroup">
+                  <button type="button" class="seg-btn" data-val="1">
+                    <span class="seg-main">仅测当年</span>
+                    <span class="seg-sub">1 年敞口</span>
+                  </button>
+                  <button type="button" class="seg-btn active" data-val="3">
+                    <span class="seg-main">常规倒查</span>
+                    <span class="seg-sub">近 3 年（最常见）</span>
+                  </button>
+                  <button type="button" class="seg-btn" data-val="5">
+                    <span class="seg-main">重大稽查</span>
+                    <span class="seg-sub">近 5 年追溯</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="btn-primary" id="calcBtn">立即生成完整税务体检报告 →</button>
+              <div class="privacy-note">🔒 所有测算均在您当前浏览器本地完成，严格保护企业隐私</div>
+            </section>
+          </div>
+
+          <!-- Desktop Sticky Sidebar -->
+          <aside class="desktop-sidebar">
+            <div class="live-preview-box">
+              <div style="font-size:12px;color:#FDE68A;font-weight:700;">⚡ 涉税风险指标实时捕捉</div>
+              <div class="live-score-row">
+                <div>
+                  <div class="live-score-num" id="liveScore">4 项</div>
+                  <div style="font-size:11px;color:rgba(255,255,255,0.72);margin-top:3px;">当前命中重点稽查指标</div>
+                </div>
+                <span class="risk-badge high" id="liveBadge">建议深度诊断</span>
+              </div>
+              <div class="live-impact-line">
+                预计补税与滞纳金敞口：<br/>
+                <strong style="font-size:15px;color:#FDE68A;" id="liveImpact">🔒 启动深度诊断后揭晓明细</strong>
+              </div>
+              <button type="button" class="btn-primary" id="sidebarCalcBtn" style="margin-top:12px;padding:11px 14px;font-size:14px;">
+                启动多维涉税深度诊断 →
+              </button>
+            </div>
+
+            <div class="sidebar-qr-card">
+              <div style="font-size:15px;font-weight:800;color:#0B1F3A;">扫码添加财税合规顾问</div>
+              <div style="font-size:12px;color:#6B7280;margin-top:2px;">免费获取珠三角同品类降税合规案例</div>
+              <img id="sideQrImg" src="./wechat-qr.jpg" alt="顾问微信二维码" />
+              <div class="qr-hint">📱 手机微信扫一扫立即添加</div>
+              <div class="wx-id-display" id="sideWxId">13902212292</div>
+              <div style="font-size:11.5px;color:#6B7280;margin-bottom:10px;">微信与电话同号 · 一对一保密咨询</div>
+              <button type="button" class="btn-wx" id="sideCopyWxBtn" style="width:100%;">📋 一键复制微信号</button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Diagnosing Progress Section -->
+        <section id="diagnosingSection" aria-live="polite">
+          <div class="diag-card">
+            <div class="diag-scan-line"></div>
+            <div class="diag-header">
+              <div class="diag-radar">
+                <div class="diag-radar-spin"></div>
+              </div>
+              <div>
+                <h2 class="diag-title">金税四期涉税风险引擎深度诊断中…</h2>
+                <p class="diag-sub" id="diagProfileLine">正在调用珠三角电商政策参数与多维稽查模型</p>
+              </div>
+            </div>
+
+            <div class="diag-progress-head">
+              <span class="diag-stage-label" id="diagStageLabel">正在初始化平台涉税数据比对模块…</span>
+              <span class="diag-percent"><span id="diagPercent">0</span>%</span>
+            </div>
+            <div class="diag-track">
+              <div class="diag-fill" id="diagFill"></div>
+            </div>
+
+            <div class="diag-steps" id="diagStepsList"></div>
+
+            <div class="diag-footer-bar">
+              <span>🔒 本地沙箱加密运算 · 依据国务院令第 810 号口径</span>
+              <span class="diag-alert-pill" id="diagAlertCounter">已检出风险项：0 项</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Result Section -->
+        <div id="resultSection">
+          <div class="result-layout">
+            <div class="result-main">
+              <div class="report-banner">
+                <div class="report-meta">
+                  <span>体检编号：<strong id="resReportId" style="color:#FDE68A;">--</strong></span>
+                  <span id="resTime">--</span>
+                </div>
+                <div class="gauge-row">
+                  <div class="gauge-wrap">
+                    <svg viewBox="0 0 120 120" width="108" height="108">
+                      <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="10"></circle>
+                      <circle id="gaugeCircle" cx="60" cy="60" r="50" fill="none" stroke="#EF4444" stroke-width="10"
+                              stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"
+                              transform="rotate(-90 60 60)" style="transition: stroke-dashoffset 0.8s ease;"></circle>
+                    </svg>
+                    <div class="gauge-center">
+                      <span class="gauge-score" id="resScore">0</span>
+                      <span class="gauge-unit">风险分/100</span>
+                    </div>
+                  </div>
+                  <div>
+                    <span class="risk-badge high" id="resBadge">高危红灯</span>
+                    <h2 class="risk-headline" id="resLevelText">--</h2>
+                    <p class="risk-profile" id="resProfile">--</p>
+                  </div>
+                </div>
+
+                <div class="impact-grid">
+                  <div class="impact-box danger">
+                    <div class="impact-label" id="resImpactTitle">预估 3 年补税+滞纳金敞口</div>
+                    <div class="impact-num" id="resTotalImpact">--</div>
+                    <div class="impact-note">尚未计入定性偷税 0.5~5 倍罚款</div>
+                  </div>
+                  <div class="impact-box save">
+                    <div class="impact-label">合规重构预计可压降风险</div>
+                    <div class="impact-num" id="resSaveRange">--</div>
+                    <div class="impact-note">自查规范+证据链+合法主体架构</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Breakdown -->
+              <section class="card">
+                <div class="section-head">
+                  <h3 class="section-title"><span class="step-badge">￥</span>补税敞口分项明细（<span id="resYearsLabel">3</span>年模拟）</h3>
+                </div>
+                <div class="breakdown-list">
+                  <div class="bd-item">
+                    <span>① 增值税补缴敞口（含超500万强升风险）</span>
+                    <strong id="bdVat">--</strong>
+                  </div>
+                  <div class="bd-item">
+                    <span>② 企业所得税 / 经营所得调增（无票成本）</span>
+                    <strong id="bdCit">--</strong>
+                  </div>
+                  <div class="bd-item">
+                    <span>③ 私户收款股东分红个税风险（20%）</span>
+                    <strong id="bdPit">--</strong>
+                  </div>
+                  <div class="bd-item">
+                    <span>④ 滞纳金估算（每日万分之五 · 年化18.25%）</span>
+                    <strong id="bdLate">--</strong>
+                  </div>
+                  <div class="bd-item alert-row">
+                    <span>⚠️ 若被定性偷税（0.5倍起罚款警戒线）</span>
+                    <strong id="bdFine">--</strong>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 5 Diagnostic Checks -->
+              <section class="card">
+                <div class="section-head">
+                  <h3 class="section-title"><span class="step-badge">!</span>5 大核心涉税雷区逐项体检</h3>
+                </div>
+                <div id="checksContainer"></div>
+              </section>
+
+              <div class="tool-bar">
+                <button type="button" class="btn-outline" id="recalcBtn">← 修改数据重新测算</button>
+                <button type="button" class="btn-outline" id="printBtn">🖨️ 保存 / 打印 PDF 报告</button>
+              </div>
+            </div>
+
+            <!-- Right Column on Desktop / Stacked Below on Mobile -->
+            <div class="result-right">
+              <section class="advisor-card">
+                <div class="advisor-head">
+                  <div class="advisor-avatar" id="advAvatar">税</div>
+                  <div>
+                    <h3 class="advisor-name" id="advName">电商财税合规顾问</h3>
+                    <p class="advisor-title" id="advTitle">专注广州 / 深圳 / 佛山 / 东莞中小电商合规降税</p>
+                  </div>
+                </div>
+                <div class="badge-row" id="advBadges"></div>
+
+                <div class="qr-box">
+                  <div style="font-size:14.5px;font-weight:800;color:#B45309;margin-bottom:4px;" id="advCtaTitle">
+                    免费领取《定制整改降税方案》
+                  </div>
+                  <img id="advQrImg" src="./wechat-qr.jpg" alt="顾问微信二维码" />
+                  <div class="qr-hint">📱 手机长按识别 / 电脑端微信扫码添加</div>
+                  <div class="wx-id-display" id="advWxId">13902212292</div>
+                  <div style="font-size:11.5px;color:#6B7280;margin-top:4px;" id="advCtaSub">--</div>
+
+                  <div class="action-grid">
+                    <button type="button" class="btn-wx" id="copyWxBtn">📋 一键复制微信号</button>
+                    <button type="button" class="btn-copy-summary" id="copySummaryBtn">📄 复制体检摘要发顾问</button>
+                  </div>
+                  <a id="callPhoneBtn" href="tel:13902212292" style="margin-top:8px;" class="btn-outline">📞 直接致电顾问：13902212292</a>
+                </div>
+              </section>
+
+              <!-- Lead Capture Form (Instant QQ Email Notification via FormSubmit AJAX) -->
+              <section class="card lead-capture-card">
+                <div class="section-head">
+                  <h3 class="section-title"><span class="step-badge">VIP</span>预约 1 对 1 免费合规测算回电</h3>
+                  <span class="section-hint">直达顾问加密接收</span>
+                </div>
+                <p style="font-size:12.5px;color:#4B5563;margin:0 0 12px;">
+                  留下您的称呼与联系方式，顾问将结合体检编号 <strong id="formReportId">--</strong>，免费发送同品类合规整改落地清单。
+                </p>
+                <form id="leadForm" method="POST">
+                  <input type="text" id="leadContact" name="boss_contact" class="form-input" placeholder="您的手机号或微信号（必填）" required />
+                  <input type="text" id="leadName" name="boss_name" class="form-input" placeholder="您的称呼（如：陈总 / 林老板）" />
+                  <textarea id="leadNote" name="boss_note" class="form-textarea" placeholder="最急迫想解决的问题（如：无票采购 / 刷单 / 私户回流 / 500万红线）"></textarea>
+                  <button type="submit" class="btn-navy" id="submitLeadBtn">提交预约 · 获取同品类整改方案</button>
+                  <div class="form-success-box" id="leadSuccessBox">
+                    ✅ <strong>已提交成功！</strong>您的测算档案与联系方式已实时发送至顾问端（微信同号 <strong>13902212292</strong>），我们将尽快联系您发送同品类整改方案。
+                  </div>
+                </form>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div id="disclaimerText"></div>
+        <button type="button" class="admin-trigger" id="openAdminBtn">顾问配置与展会线索导出</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Quick QR Contact Modal (for mobile/desktop top quick-contact button) -->
+  <div class="modal-mask" id="quickQrModal">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-head">
+        <h3>💬 直接联系电商财税合规顾问</h3>
+        <button type="button" class="close-btn" id="closeQuickQrBtn">×</button>
+      </div>
+      <div class="qr-box">
+        <img id="modalQrImg" src="./wechat-qr.jpg" alt="顾问微信二维码" />
+        <div class="qr-hint">📱 手机长按识别 / 电脑微信扫一扫</div>
+        <div class="wx-id-display" id="modalWxId">13902212292</div>
+        <div style="font-size:12px;color:#6B7280;margin-bottom:10px;">电话与微信同号 · 免费咨询 500万红线/无票采购/历史账务合规</div>
+        <div class="action-grid">
+          <button type="button" class="btn-wx" id="modalCopyWxBtn">📋 复制微信号</button>
+          <a id="modalCallBtn" href="tel:13902212292" class="btn-outline" style="padding:10px;">📞 拨打电话</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advisor Admin Modal -->
+  <div class="modal-mask" id="adminModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>⚙️ 销售顾问专属配置 & 线索导出</h3>
+        <button type="button" class="close-btn" id="closeAdminBtn">×</button>
+      </div>
+      <p style="font-size:12px;color:#6B7280;margin:0 0 12px;">
+        修改下方信息后点「保存预览」立即生效；点「导出 config.js」覆盖原文件即可永久上线部署。
+      </p>
+
+      <label style="font-size:12px;font-weight:700;">品牌 / 团队名称</label>
+      <input type="text" id="cfgBrand" class="form-input" />
+
+      <label style="font-size:12px;font-weight:700;">顾问称呼</label>
+      <input type="text" id="cfgName" class="form-input" />
+
+      <label style="font-size:12px;font-weight:700;">头衔 / 背书</label>
+      <input type="text" id="cfgTitle" class="form-input" />
+
+      <label style="font-size:12px;font-weight:700;">顾问微信号（老板一键复制）</label>
+      <input type="text" id="cfgWx" class="form-input" placeholder="例如：13902212292" />
+
+      <label style="font-size:12px;font-weight:700;">顾问手机号（可选，留空隐藏拨打按钮）</label>
+      <input type="text" id="cfgPhone" class="form-input" placeholder="例如：13902212292" />
+
+      <label style="font-size:12px;font-weight:700;">接收老板留资的邮箱（推荐QQ邮箱，绑微信秒收提醒）</label>
+      <input type="email" id="cfgEmail" class="form-input" placeholder="例如：610998697@qq.com" />
+
+      <label style="font-size:12px;font-weight:700;">更换微信二维码图片（可选）</label>
+      <input type="file" id="cfgQrFile" accept="image/*" style="margin:6px 0 10px;font-size:12px;width:100%;" />
+
+      <label style="font-size:12px;font-weight:700;">飞书 / 企微 / 钉钉 Webhook（可选，实时推送新线索）</label>
+      <input type="text" id="cfgWebhook" class="form-input" placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/..." />
+
+      <div class="action-grid" style="margin-bottom:14px;">
+        <button type="button" class="btn-navy" id="saveCfgBtn">保存并立即生效</button>
+        <button type="button" class="btn-outline" id="exportCfgBtn">导出 config.js</button>
+      </div>
+
+      <hr style="border:none;border-top:1px solid #E5E7EB;margin:12px 0;" />
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="font-size:13.5px;color:#0B1F3A;">📥 本地已收集老板留资（<span id="leadCount">0</span>条）</strong>
+        <button type="button" class="q-pill" id="exportLeadsBtn" style="background:#0B1F3A;color:#fff;border:none;padding:5px 10px;">导出 CSV</button>
+      </div>
+      <div class="lead-list-box" id="leadListBox">暂无留资记录（展会 iPad 离线收集的老板电话/微信会自动存在这里）</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./config.js"></script>
+  <script src="./tax-engine.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_CFG_KEY = "zsj_tax_tool_cfg_v3";
+      var STORAGE_LEADS_KEY = "zsj_tax_tool_leads_v1";
+
+      function loadConfig() {
+        var base = Object.assign({}, window.TAX_TOOL_CONFIG || {});
+        try {
+          var saved = localStorage.getItem(STORAGE_CFG_KEY);
+          if (saved) Object.assign(base, JSON.parse(saved));
+        } catch (e) {}
+        return base;
+      }
+
+      var activeConfig = loadConfig();
+      var latestResult = null;
+      var pendingQrDataUrl = activeConfig.qrCodeImage || "";
+
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2400);
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(okMsg);
+          }).catch(function () {
+            fallbackCopy(text, okMsg);
+          });
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(okMsg);
+        } catch (e) {
+          showToast("请长按手动复制：" + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      function applyConfigToUI() {
+        var wx = activeConfig.wechatId || "13902212292";
+        var phone = (activeConfig.phone || "").trim();
+        document.getElementById("heroBrand").textContent = activeConfig.brandName || "珠三角电商财税合规中心";
+        document.getElementById("heroPhone").textContent = wx;
+        document.getElementById("advName").textContent = activeConfig.advisorName || "电商财税合规顾问";
+        document.getElementById("advAvatar").textContent = (activeConfig.advisorName || "税").slice(0, 1);
+        document.getElementById("advTitle").textContent = activeConfig.advisorTitle || "";
+        document.getElementById("advWxId").textContent = wx;
+        document.getElementById("sideWxId").textContent = wx;
+        document.getElementById("modalWxId").textContent = wx;
+        document.getElementById("advCtaTitle").textContent = activeConfig.ctaTitle || "免费领取《定制整改降税方案》";
+        document.getElementById("advCtaSub").textContent = activeConfig.ctaSubtitle || "";
+        document.getElementById("disclaimerText").textContent = activeConfig.disclaimer || "";
+
+        var badgesWrap = document.getElementById("advBadges");
+        badgesWrap.innerHTML = "";
+        (activeConfig.badges || []).forEach(function (b) {
+          var s = document.createElement("span");
+          s.className = "trust-pill";
+          s.textContent = "✓ " + b;
+          badgesWrap.appendChild(s);
+        });
+
+        ["advQrImg", "sideQrImg", "modalQrImg"].forEach(function (id) {
+          var img = document.getElementById(id);
+          if (activeConfig.qrCodeImage) {
+            img.src = activeConfig.qrCodeImage;
+            img.style.display = "block";
+          } else {
+            img.style.display = "none";
+          }
+        });
+
+        var phoneBtn = document.getElementById("callPhoneBtn");
+        var modalCallBtn = document.getElementById("modalCallBtn");
+        if (phone) {
+          phoneBtn.href = "tel:" + phone;
+          phoneBtn.textContent = "📞 直接致电顾问：" + phone;
+          phoneBtn.style.display = "inline-flex";
+          modalCallBtn.href = "tel:" + phone;
+          modalCallBtn.style.display = "inline-flex";
+        } else {
+          phoneBtn.style.display = "none";
+          modalCallBtn.style.display = "none";
+        }
+      }
+
+      function getSingleVal(containerId, fallback) {
+        var el = document.querySelector("#" + containerId + " .active");
+        return el ? el.dataset.val : fallback;
+      }
+
+      function gatherPayload() {
+        var platforms = Array.from(document.querySelectorAll("#platformGroup .active")).map(function (b) {
+          return b.dataset.val;
+        });
+        return {
+          city: getSingleVal("cityGroup", "广州"),
+          platforms: platforms,
+          category: getSingleVal("categoryGroup", "apparel"),
+          taxpayerType: getSingleVal("taxpayerGroup", "small"),
+          annualGmv: Number(document.getElementById("annualGmv").value) || 0,
+          declaredRevenue: Number(document.getElementById("declaredRevenue").value) || 0,
+          returnRate: Number(document.getElementById("returnRate").value) || 0,
+          brushRate: Number(document.getElementById("brushRate").value) || 0,
+          noInvoiceCostRate: Number(document.getElementById("noInvoiceCostRate").value) || 0,
+          privateIncome: Number(document.getElementById("privateIncome").value) || 0,
+          splitMode: getSingleVal("splitGroup", "single"),
+          years: Number(getSingleVal("yearsGroup", "3"))
+        };
+      }
+
+      function fmtRange(low, high) {
+        if (high <= 0.1) return "极低（<0.1万）";
+        return low + " ~ " + high + " 万";
+      }
+
+      function updateLivePreview() {
+        var res = window.TAX_ENGINE.calculateRisk(gatherPayload());
+        var flagged = res.checks.filter(function (c) { return c.status !== "safe"; }).length;
+        document.getElementById("liveScore").textContent = flagged + " / 5 项";
+        var badge = document.getElementById("liveBadge");
+        badge.className = "risk-badge " + res.level;
+        badge.textContent = res.level === "high" ? "疑似高危预警" : (res.level === "medium" ? "存在比对风险" : "建议体检确认");
+        document.getElementById("liveImpact").textContent = "🔒 点击下方按钮启动深度测算揭晓";
+      }
+
+      function bindSingleGroup(containerId, onSelect) {
+        var box = document.getElementById(containerId);
+        box.addEventListener("click", function (e) {
+          var btn = e.target.closest("button");
+          if (!btn) return;
+          box.querySelectorAll("button").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          if (onSelect) onSelect(btn.dataset.val);
+          updateLivePreview();
+        });
+      }
+
+      // Multi-select platforms
+      document.getElementById("platformGroup").addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        var actives = this.querySelectorAll(".active");
+        if (btn.classList.contains("active") && actives.length <= 1) {
+          showToast("请至少保留 1 个经营平台");
+          return;
+        }
+        btn.classList.toggle("active");
+        updateLivePreview();
+      });
+
+      bindSingleGroup("cityGroup");
+      bindSingleGroup("taxpayerGroup");
+      bindSingleGroup("splitGroup");
+      bindSingleGroup("yearsGroup");
+      bindSingleGroup("categoryGroup", function (catKey) {
+        var meta = window.TAX_ENGINE.CATEGORY_META[catKey];
+        if (meta) {
+          document.getElementById("returnRate").value = meta.defaultReturn;
+          document.getElementById("returnBadge").textContent = meta.defaultReturn + "%";
+        }
+      });
+
+      var gmvInput = document.getElementById("annualGmv");
+      var gmvRange = document.getElementById("annualGmvRange");
+      var declInput = document.getElementById("declaredRevenue");
+      var declRange = document.getElementById("declaredRange");
+      var privInput = document.getElementById("privateIncome");
+      var privRange = document.getElementById("privateRange");
+
+      function syncGmv(val) {
+        var v = Math.max(10, Number(val) || 0);
+        gmvInput.value = v;
+        gmvRange.value = Math.min(5000, v);
+        document.getElementById("gmvBadge").textContent = v + " 万";
+        updateLivePreview();
+      }
+
+      function syncDeclared(val) {
+        var v = Math.max(0, Number(val) || 0);
+        declInput.value = v;
+        declRange.value = Math.min(5000, v);
+        document.getElementById("declaredBadge").textContent = v + " 万";
+        updateLivePreview();
+      }
+
+      function syncPrivate(val) {
+        var v = Math.max(0, Number(val) || 0);
+        privInput.value = v;
+        privRange.value = Math.min(1000, v);
+        document.getElementById("privateBadge").textContent = v + " 万";
+        updateLivePreview();
+      }
+
+      gmvInput.addEventListener("input", function () { syncGmv(this.value); });
+      gmvRange.addEventListener("input", function () { syncGmv(this.value); });
+      declInput.addEventListener("input", function () { syncDeclared(this.value); });
+      declRange.addEventListener("input", function () { syncDeclared(this.value); });
+      privInput.addEventListener("input", function () { syncPrivate(this.value); });
+      privRange.addEventListener("input", function () { syncPrivate(this.value); });
+
+      document.querySelectorAll("[data-gmv]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var v = Number(this.dataset.gmv);
+          syncGmv(v);
+          syncDeclared(Math.round(v * 0.3));
+        });
+      });
+
+      document.querySelectorAll("[data-decl-ratio]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var ratio = Number(this.dataset.declRatio);
+          syncDeclared(Math.round((Number(gmvInput.value) || 0) * ratio));
+        });
+      });
+
+      document.querySelectorAll("[data-priv]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          syncPrivate(Number(this.dataset.priv));
+        });
+      });
+
+      document.getElementById("returnRate").addEventListener("input", function () {
+        document.getElementById("returnBadge").textContent = this.value + "%";
+        updateLivePreview();
+      });
+      document.getElementById("brushRate").addEventListener("input", function () {
+        document.getElementById("brushBadge").textContent = this.value + "%";
+        updateLivePreview();
+      });
+      document.getElementById("noInvoiceCostRate").addEventListener("input", function () {
+        document.getElementById("noInvBadge").textContent = this.value + "%";
+        updateLivePreview();
+      });
+
+      var isDiagnosing = false;
+      var diagTimers = [];
+
+      function clearDiagTimers() {
+        diagTimers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
+        diagTimers = [];
+      }
+
+      function renderResultPage(res) {
+        latestResult = res;
+
+        document.getElementById("resReportId").textContent = res.reportId;
+        document.getElementById("formReportId").textContent = res.reportId;
+        document.getElementById("resTime").textContent = new Date().toLocaleDateString("zh-CN");
+        document.getElementById("resScore").textContent = res.score;
+        document.getElementById("resLevelText").textContent = res.levelText;
+        document.getElementById("resProfile").textContent =
+          res.city + " · " + res.categoryLabel + " · " + res.taxpayerLabel + " · " + res.platforms.slice(0, 3).join("/");
+
+        var badge = document.getElementById("resBadge");
+        badge.className = "risk-badge " + res.level;
+        badge.textContent = res.levelBadge;
+
+        var circle = document.getElementById("gaugeCircle");
+        var circumference = 2 * Math.PI * 50;
+        var offset = circumference * (1 - res.score / 100);
+        circle.style.stroke = res.level === "high" ? "#EF4444" : (res.level === "medium" ? "#F59E0B" : "#10B981");
+        circle.style.strokeDashoffset = circumference;
+        setTimeout(function () {
+          circle.style.strokeDashoffset = offset;
+        }, 80);
+
+        document.getElementById("resImpactTitle").textContent = "预估 " + res.years + " 年补税+滞纳金敞口";
+        document.getElementById("resYearsLabel").textContent = res.years;
+        document.getElementById("resTotalImpact").textContent = fmtRange(res.breakdown.totalImpactLow, res.breakdown.totalImpactHigh);
+        document.getElementById("resSaveRange").textContent = fmtRange(res.breakdown.saveLow, res.breakdown.saveHigh);
+
+        document.getElementById("bdVat").textContent = fmtRange(res.breakdown.vatLow, res.breakdown.vatHigh);
+        document.getElementById("bdCit").textContent = fmtRange(res.breakdown.citLow, res.breakdown.citHigh);
+        document.getElementById("bdPit").textContent = fmtRange(res.breakdown.pitLow, res.breakdown.pitHigh);
+        document.getElementById("bdLate").textContent = fmtRange(res.breakdown.lateFeeLow, res.breakdown.lateFeeHigh);
+        document.getElementById("bdFine").textContent = res.breakdown.fineMinRef > 0 ? ("约 " + res.breakdown.fineMinRef + " 万起") : "较低";
+
+        var checksBox = document.getElementById("checksContainer");
+        checksBox.innerHTML = "";
+        res.checks.forEach(function (ck) {
+          var div = document.createElement("div");
+          div.className = "check-item " + ck.status;
+          div.innerHTML =
+            '<div class="check-top">' +
+              '<span class="check-title">' + ck.title + '</span>' +
+              '<span class="check-tag ' + ck.status + '">' + ck.tag + '</span>' +
+            '</div>' +
+            '<p class="check-desc">' + ck.summary + '</p>';
+          checksBox.appendChild(div);
+        });
+
+        document.getElementById("diagnosingSection").style.display = "none";
+        document.getElementById("resultSection").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function runFullReport() {
+        if (isDiagnosing) return;
+        isDiagnosing = true;
+        clearDiagTimers();
+
+        var payload = gatherPayload();
+        var res = window.TAX_ENGINE.calculateRisk(payload);
+        var platStr = res.platforms.slice(0, 3).join("/");
+
+        var stages = [
+          {
+            label: "正在比对平台涉税报送口径与申报收入差额…",
+            text: "核验【" + platStr + "】季度报送流水 vs 申报收入（国务院810号令）",
+            targetPct: 22,
+            flagged: res.checks[0].status !== "safe",
+            doneTag: res.checks[0].status === "danger" ? "高危预警" : (res.checks[0].status === "warn" ? "存在差额" : "已通过")
+          },
+          {
+            label: "正在穿透连续 12 个月 500 万红线与关联主体…",
+            text: "校验" + res.taxpayerLabel + " 500 万强制升一般纳税人及多主体关联穿透",
+            targetPct: 44,
+            flagged: res.checks[1].status !== "safe",
+            doneTag: res.checks[1].status === "danger" ? "触发红线" : (res.checks[1].status === "warn" ? "存在预警" : "已通过")
+          },
+          {
+            label: "正在核算上游无票采购调增与 300 万企税断崖…",
+            text: "测算【" + res.categoryLabel + "】" + payload.noInvoiceCostRate + "% 无票采购税前扣除缺口与企税断崖",
+            targetPct: 66,
+            flagged: res.checks[2].status !== "safe",
+            doneTag: res.checks[2].status === "danger" ? "缺口高危" : (res.checks[2].status === "warn" ? "局部缺票" : "已通过")
+          },
+          {
+            label: "正在排查私户资金回流与刷单退货证据链…",
+            text: "筛查私户收款 20% 股东分红个税风险及 " + payload.brushRate + "% 刷单举证漏洞",
+            targetPct: 86,
+            flagged: res.checks[3].status !== "safe" || res.checks[4].status !== "safe",
+            doneTag: (res.checks[3].status === "danger" || res.checks[4].status === "danger") ? "高危风险" : ((res.checks[3].status === "warn" || res.checks[4].status === "warn") ? "需补证据" : "已通过")
+          },
+          {
+            label: "正在按近 " + res.years + " 年追溯口径计算补税、滞纳金与降税方案…",
+            text: "汇总近 " + res.years + " 年补税本金、每日万分之五滞纳金及合规压降测算",
+            targetPct: 100,
+            flagged: res.level === "high",
+            doneTag: "报告就绪"
+          }
+        ];
+
+        document.getElementById("diagProfileLine").textContent =
+          "样本对象：" + res.city + " · " + res.categoryLabel + " · 年GMV " + payload.annualGmv + " 万 · 追溯 " + res.years + " 年";
+        document.getElementById("diagPercent").textContent = "0";
+        document.getElementById("diagFill").style.width = "0%";
+        document.getElementById("diagAlertCounter").textContent = "已检出风险项：0 项";
+
+        var listBox = document.getElementById("diagStepsList");
+        listBox.innerHTML = stages.map(function (st, idx) {
+          return '<div class="diag-step-row" id="diagStep_' + idx + '">' +
+            '<div class="diag-step-left">' +
+              '<span class="diag-icon" id="diagIcon_' + idx + '">' + (idx + 1) + '</span>' +
+              '<span>' + st.text + '</span>' +
+            '</div>' +
+            '<span class="diag-step-status" id="diagStatus_' + idx + '">等待中</span>' +
+          '</div>';
+        }).join("");
+
+        document.getElementById("formSection").style.display = "none";
+        document.getElementById("resultSection").style.display = "none";
+        document.getElementById("diagnosingSection").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        // Smooth animated percentage bar over ~3.3s with realistic pauses
+        var currentPct = 0;
+        var targetPct = 18;
+        var flaggedCount = 0;
+        var pctInterval = setInterval(function () {
+          if (currentPct < targetPct) {
+            var delta = Math.max(1, Math.ceil((targetPct - currentPct) * 0.28));
+            currentPct = Math.min(targetPct, currentPct + delta);
+            document.getElementById("diagPercent").textContent = currentPct;
+            document.getElementById("diagFill").style.width = currentPct + "%";
+          }
+        }, 45);
+        diagTimers.push(pctInterval);
+
+        var stepDelay = 620;
+        stages.forEach(function (st, idx) {
+          var startT = setTimeout(function () {
+            document.getElementById("diagStageLabel").textContent = st.label;
+            targetPct = st.targetPct;
+            var rowEl = document.getElementById("diagStep_" + idx);
+            var statusEl = document.getElementById("diagStatus_" + idx);
+            if (rowEl) rowEl.classList.add("active");
+            if (statusEl) statusEl.textContent = "核验中…";
+          }, idx * stepDelay);
+          diagTimers.push(startT);
+
+          var doneT = setTimeout(function () {
+            var rowEl = document.getElementById("diagStep_" + idx);
+            var iconEl = document.getElementById("diagIcon_" + idx);
+            var statusEl = document.getElementById("diagStatus_" + idx);
+            if (rowEl) {
+              rowEl.classList.remove("active");
+              rowEl.classList.add(st.flagged ? "flagged" : "done");
+            }
+            if (iconEl) iconEl.textContent = st.flagged ? "!" : "✓";
+            if (statusEl) statusEl.textContent = st.doneTag;
+            if (st.flagged && idx < 4) {
+              flaggedCount += 1;
+              document.getElementById("diagAlertCounter").textContent = "已检出风险项：" + flaggedCount + " 项";
+            }
+          }, idx * stepDelay + 510);
+          diagTimers.push(doneT);
+        });
+
+        var finishT = setTimeout(function () {
+          clearDiagTimers();
+          document.getElementById("diagPercent").textContent = "100";
+          document.getElementById("diagFill").style.width = "100%";
+          isDiagnosing = false;
+          renderResultPage(res);
+        }, stages.length * stepDelay + 360);
+        diagTimers.push(finishT);
+      }
+
+      document.getElementById("calcBtn").addEventListener("click", runFullReport);
+      document.getElementById("sidebarCalcBtn").addEventListener("click", runFullReport);
+
+      document.getElementById("recalcBtn").addEventListener("click", function () {
+        clearDiagTimers();
+        isDiagnosing = false;
+        document.getElementById("diagnosingSection").style.display = "none";
+        document.getElementById("resultSection").style.display = "none";
+        document.getElementById("formSection").style.display = "grid";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("printBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      function doCopyWechat() {
+        var wx = (activeConfig.wechatId || "13902212292").trim();
+        copyText(wx, "已复制微信号：" + wx + "，打开微信粘贴添加即可！");
+      }
+
+      document.getElementById("copyWxBtn").addEventListener("click", doCopyWechat);
+      document.getElementById("sideCopyWxBtn").addEventListener("click", doCopyWechat);
+      document.getElementById("modalCopyWxBtn").addEventListener("click", doCopyWechat);
+
+      document.getElementById("copySummaryBtn").addEventListener("click", function () {
+        if (!latestResult) return;
+        copyText(latestResult.summaryText, "已复制体检摘要！加微信后直接粘贴发给顾问即可");
+      });
+
+      // Quick QR Modal
+      var quickQrModal = document.getElementById("quickQrModal");
+      document.getElementById("openQuickQrBtn").addEventListener("click", function () {
+        quickQrModal.classList.add("open");
+      });
+      document.getElementById("closeQuickQrBtn").addEventListener("click", function () {
+        quickQrModal.classList.remove("open");
+      });
+      quickQrModal.addEventListener("click", function (e) {
+        if (e.target === quickQrModal) quickQrModal.classList.remove("open");
+      });
+
+      // Lead capture storage & optional webhook push
+      function getLeads() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_LEADS_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveLead(record) {
+        var list = getLeads();
+        list.unshift(record);
+        try {
+          localStorage.setItem(STORAGE_LEADS_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      document.getElementById("leadForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var submitBtn = document.getElementById("submitLeadBtn");
+        var successBox = document.getElementById("leadSuccessBox");
+        var name = document.getElementById("leadName").value.trim() || "电商老板";
+        var contact = document.getElementById("leadContact").value.trim();
+        var note = document.getElementById("leadNote").value.trim();
+
+        if (!contact || contact.length < 5) {
+          showToast("请填写正确的手机号或微信号，方便顾问发方案给您");
+          return;
+        }
+
+        var payload = gatherPayload();
+        var impactStr = latestResult
+          ? (latestResult.breakdown.totalImpactLow + "~" + latestResult.breakdown.totalImpactHigh + "万（近" + latestResult.years + "年）")
+          : "";
+        var cityVal = latestResult ? latestResult.city : payload.city;
+        var catVal = latestResult ? latestResult.categoryLabel : "";
+        var platVal = latestResult ? latestResult.platforms.join("、") : payload.platforms.join("、");
+        var scoreVal = latestResult ? (latestResult.score + "分（" + latestResult.levelBadge + "）") : "";
+
+        var record = {
+          time: new Date().toLocaleString("zh-CN"),
+          reportId: latestResult ? latestResult.reportId : "-",
+          name: name,
+          contact: contact,
+          note: note,
+          city: cityVal,
+          category: catVal,
+          platforms: platVal,
+          score: latestResult ? latestResult.score : "",
+          impact: impactStr
+        };
+        saveLead(record);
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "正在加密发送至顾问端…";
+        successBox.style.display = "none";
+
+        var emailTarget = (activeConfig.notifyEmail || "610998697@qq.com").trim();
+        var mailPayload = {
+          "老板手机或微信": contact,
+          "老板称呼": name,
+          "核心诉求": note || "领取同品类合规整改降税方案",
+          "体检编号": record.reportId,
+          "所在城市": cityVal,
+          "主营类目": catVal,
+          "经营平台": platVal,
+          "纳税人身份": latestResult ? latestResult.taxpayerLabel : "",
+          "账面年GMV": payload.annualGmv + " 万",
+          "实际申报收入": payload.declaredRevenue + " 万",
+          "私户年收款": payload.privateIncome + " 万",
+          "无票采购比例": payload.noInvoiceCostRate + "%",
+          "刷单与退货": "退货" + payload.returnRate + "% / 刷单" + payload.brushRate + "%",
+          "综合风险分": scoreVal,
+          "预估补税滞纳金敞口": impactStr,
+          "提交时间": record.time,
+          "_subject": "【新电商财税线索】" + name + "（" + contact + "）｜" + cityVal + " " + impactStr,
+          "_template": "table",
+          "_captcha": "false"
+        };
+
+        var mailPromise = emailTarget
+          ? fetch("https://formsubmit.co/ajax/" + encodeURIComponent(emailTarget), {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+              body: JSON.stringify(mailPayload)
+            }).then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.json();
+            })
+          : Promise.resolve({ success: "true" });
+
+        if (activeConfig.webhookUrl && activeConfig.webhookUrl.indexOf("http") === 0) {
+          var textMsg = "【新电商税务自测线索】\n" +
+            "老板：" + record.name + "｜联系：" + record.contact + "\n" +
+            "地区品类：" + cityVal + " / " + catVal + "\n" +
+            "平台：" + platVal + "\n" +
+            "年GMV：" + payload.annualGmv + "万｜已申报：" + payload.declaredRevenue + "万｜私户：" + payload.privateIncome + "万\n" +
+            "风险分：" + scoreVal + "｜敞口：" + impactStr + "\n" +
+            "诉求：" + (record.note || "领取合规整改方案");
+          var bodyObj = activeConfig.webhookUrl.indexOf("feishu") !== -1
+            ? { msg_type: "text", content: { text: textMsg } }
+            : { msgtype: "text", text: { content: textMsg } };
+          fetch(activeConfig.webhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            mode: "no-cors",
+            body: JSON.stringify(bodyObj)
+          }).catch(function () {});
+        }
+
+        mailPromise.then(function () {
+          document.getElementById("leadName").value = "";
+          document.getElementById("leadContact").value = "";
+          document.getElementById("leadNote").value = "";
+          successBox.style.display = "block";
+          showToast("预约成功！已实时推送至顾问邮箱");
+        }).catch(function () {
+          successBox.style.display = "block";
+          showToast("已记录您的预约，建议同时加微信 13902212292 更快响应");
+        }).finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "提交预约 · 获取同品类整改方案";
+        });
+      });
+
+      // Admin Modal
+      var adminModal = document.getElementById("adminModal");
+
+      function renderLeadsList() {
+        var list = getLeads();
+        document.getElementById("leadCount").textContent = list.length;
+        var box = document.getElementById("leadListBox");
+        if (!list.length) {
+          box.textContent = "暂无留资记录（展会 iPad 离线收集的老板电话/微信会自动存在这里）";
+          return;
+        }
+        box.innerHTML = list.map(function (r) {
+          return '<div class="lead-row"><strong>' + r.name + '</strong>（' + r.contact + '）｜' +
+            r.city + ' ' + r.category + '｜' + r.score + '分（' + r.impact + '）<br/>' +
+            '<span style="color:#6B7280;">' + r.time + (r.note ? ' · ' + r.note : '') + '</span></div>';
+        }).join("");
+      }
+
+      function openAdmin() {
+        document.getElementById("cfgBrand").value = activeConfig.brandName || "";
+        document.getElementById("cfgName").value = activeConfig.advisorName || "";
+        document.getElementById("cfgTitle").value = activeConfig.advisorTitle || "";
+        document.getElementById("cfgWx").value = activeConfig.wechatId || "";
+        document.getElementById("cfgPhone").value = activeConfig.phone || "";
+        document.getElementById("cfgEmail").value = activeConfig.notifyEmail || "";
+        document.getElementById("cfgWebhook").value = activeConfig.webhookUrl || "";
+        pendingQrDataUrl = activeConfig.qrCodeImage || "";
+        renderLeadsList();
+        adminModal.classList.add("open");
+      }
+
+      document.getElementById("openAdminBtn").addEventListener("click", openAdmin);
+      document.getElementById("closeAdminBtn").addEventListener("click", function () {
+        adminModal.classList.remove("open");
+      });
+      adminModal.addEventListener("click", function (e) {
+        if (e.target === adminModal) adminModal.classList.remove("open");
+      });
+
+      document.getElementById("cfgQrFile").addEventListener("change", function () {
+        var file = this.files && this.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          pendingQrDataUrl = ev.target.result;
+          showToast("二维码图片已加载，点击「保存并立即生效」即可展示");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      function collectAdminCfg() {
+        return Object.assign({}, activeConfig, {
+          brandName: document.getElementById("cfgBrand").value.trim() || "珠三角电商财税合规中心",
+          advisorName: document.getElementById("cfgName").value.trim() || "电商财税合规顾问",
+          advisorTitle: document.getElementById("cfgTitle").value.trim(),
+          wechatId: document.getElementById("cfgWx").value.trim(),
+          phone: document.getElementById("cfgPhone").value.trim(),
+          notifyEmail: document.getElementById("cfgEmail").value.trim(),
+          qrCodeImage: pendingQrDataUrl,
+          webhookUrl: document.getElementById("cfgWebhook").value.trim()
+        });
+      }
+
+      document.getElementById("saveCfgBtn").addEventListener("click", function () {
+        activeConfig = collectAdminCfg();
+        try {
+          localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(activeConfig));
+        } catch (e) {}
+        applyConfigToUI();
+        showToast("顾问名片与微信号已保存生效！");
+      });
+
+      document.getElementById("exportCfgBtn").addEventListener("click", function () {
+        activeConfig = collectAdminCfg();
+        var jsText = "window.TAX_TOOL_CONFIG = " + JSON.stringify(activeConfig, null, 2) + ";\n";
+        var blob = new Blob([jsText], { type: "application/javascript;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "config.js";
+        a.click();
+        showToast("已导出 config.js，覆盖原文件即可永久生效");
+      });
+
+      document.getElementById("exportLeadsBtn").addEventListener("click", function () {
+        var list = getLeads();
+        if (!list.length) {
+          showToast("暂无可导出的留资记录");
+          return;
+        }
+        var headers = ["提交时间", "体检编号", "称呼", "手机/微信号", "城市", "品类", "经营平台", "风险分", "预估敞口", "核心诉求"];
+        var csvLines = [headers.join(",")];
+        list.forEach(function (r) {
+          var row = [r.time, r.reportId, r.name, r.contact, r.city, r.category, r.platforms, r.score, r.impact, r.note]
+            .map(function (v) { return '"' + String(v || "").replace(/"/g, '""') + '"'; });
+          csvLines.push(row.join(","));
+        });
+        var blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "电商税务自测老板留资_" + new Date().toISOString().slice(0, 10) + ".csv";
+        a.click();
+        showToast("已导出 " + list.length + " 条老板留资 CSV");
+      });
+
+      // Init
+      applyConfigToUI();
+      updateLivePreview();
+      if (window.location.search.indexOf("admin=1") !== -1) {
+        openAdmin();
+      }
+    })();
+  </script>
+</body>
+</html>
