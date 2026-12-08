@@ -23,8 +23,7 @@ window.TAX_TOOL_CONFIG = {
   qrCodeImage: "./wechat-qr.jpg",
 
   // 【最推荐】Web3Forms Access Key（走 AWS SES 发信，QQ邮箱送达率极高，免费250条/月）
-  // 获取方式：打开 https://web3forms.com/#start 输入 610998697@qq.com 即可免费领到一串 Key 填在这里
-  web3formsKey: "",
+  web3formsKey: "880f0d3d-0db2-4d56-89c1-deb5e8453b15",
 
   // 备用：FormSubmit 接收邮箱（未填 web3formsKey 时自动降级使用；注意检查 QQ 邮箱网页版“自助查询->收信查询”）
   notifyEmail: "610998697@qq.com",

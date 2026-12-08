@@ -1987,7 +1987,7 @@
     (function () {
       "use strict";
 
-      var STORAGE_CFG_KEY = "zsj_tax_tool_cfg_v4";
+      var STORAGE_CFG_KEY = "zsj_tax_tool_cfg_v5";
       var STORAGE_LEADS_KEY = "zsj_tax_tool_leads_v1";
 
       function loadConfig() {
@@ -2556,17 +2556,16 @@
 
         var mailPromise;
         if (w3Key) {
+          var fd = new FormData();
+          fd.append("access_key", w3Key);
+          fd.append("subject", subjectLine);
+          fd.append("from_name", activeConfig.brandName || "珠三角电商财税合规中心");
+          Object.keys(leadFields).forEach(function (k) {
+            fd.append(k, leadFields[k]);
+          });
           mailPromise = fetch("https://api.web3forms.com/submit", {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify(Object.assign({
-              access_key: w3Key,
-              subject: subjectLine,
-              from_name: activeConfig.brandName || "珠三角电商财税合规中心"
-            }, leadFields))
+            body: fd
           }).then(function (r) {
             return r.json().then(function (data) {
               if (!r.ok || !data.success) throw new Error(data.message || "Web3Forms failed");
